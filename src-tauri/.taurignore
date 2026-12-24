@@ -1,0 +1,7 @@
+# Prevent the Tauri dev watcher from restarting the app when the local
+# SQLite database changes. The DB lives under data/ and uses WAL mode
+# (.db-shm / .db-wal), which the app writes to constantly at runtime.
+data/
+*.db
+*.db-shm
+*.db-wal

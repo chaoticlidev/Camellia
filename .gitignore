@@ -1,0 +1,24 @@
+node_modules/
+dist/
+
+# npm is the canonical package manager (package-lock.json). pnpm artifacts
+# from an accidental `pnpm` run must never be committed alongside it.
+pnpm-lock.yaml
+pnpm-workspace.yaml
+
+# Machine-specific Cargo build overrides (absolute local toolchain paths:
+# LIBCLANG_PATH + MSVC linker). Regenerate locally per docs/SYNC_SETUP.md
+# build notes — never commit this machine's paths.
+.cargo/config.toml
+
+# Personal health data - never commit (covers all locations + WAL sidecar files)
+camellia/data/
+src-tauri/data/
+data/
+*.db
+*.db-shm
+*.db-wal
+
+.env
+.env.local
+src-tauri/target/

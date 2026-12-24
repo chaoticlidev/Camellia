@@ -1,0 +1,322 @@
+/**
+ * Camellia design tokens (Y2K Design System v1.0).
+ *
+ * Three color modes are scoped to a data attribute on the root element:
+ *   <html data-theme="dark">       (default root theme)
+ *   <html data-theme="light">
+ *   <html data-theme="dark-pink">
+ *
+ * Components must use these custom properties and never hardcode hex values.
+ * The `--c-*` variables are a compatibility bridge for pre-design-system
+ * inline styles: they map legacy token names onto the spec tokens above so
+ * existing screens re-skin per mode without per-file palette edits.
+ */
+
+/* ---------- Dark Mode (default root theme) ---------- */
+:root[data-theme="dark"] {
+  --page-bg: #140a0e;
+  --card-bg-start: #1e1018;
+  --card-bg-end: #160c12;
+  --border-default: #3a2030;
+  --border-hover: #4a3040;
+  --border-focus: #fe8892;
+  --text-primary: #fdeef2;
+  --text-secondary: #f0d0d8;
+  --text-tertiary: #b090a0;
+  --text-muted: #957786;
+  --text-dim: #917985;
+  --text-faint: #4a2a3a;
+  --brand-pink: #ff9aa2;
+  --brand-pink-dark: #e07080;
+  --brand-pink-glow: rgba(255, 154, 162, 0.35);
+  --brand-pink-tint: rgba(255, 154, 162, 0.1);
+  /* CTA gradient stops deepened so white button/chip text meets AA. */
+  --cta-bg-start: #d6336c;
+  --cta-bg-end: #b23a52;
+  --accent-warm: #f0a080;
+  --accent-coral: #e08090;
+  --accent-blush: #fdeef2;
+  --accent-rose: #d07090;
+  --accent-mauve: #c090a0;
+  --accent-dusty: #e0b0c0;
+  --accent-salmon: #f090a0;
+  --status-success: #86efac;
+  --status-success-bg: rgba(134, 239, 172, 0.15);
+  --status-warning: #fcd34d;
+  --status-warning-bg: rgba(252, 211, 77, 0.08);
+  --status-danger: #fca5a5;
+  --status-danger-bg: rgba(252, 165, 165, 0.1);
+  --nav-bg: rgba(20, 10, 14, 0.95);
+  --scrollbar-track: transparent;
+  --scrollbar-thumb: #9a5a70;
+  --scrollbar-thumb-hover: #ff9aa2;
+
+  /* Carousel gradients */
+  --carousel-1: linear-gradient(135deg, #d6336c, #b23a52);
+  --carousel-1-text: #ffffff;
+  --carousel-2: linear-gradient(135deg, #fdeef2, #e0b0c0);
+  --carousel-2-text: #4a2030;
+  --carousel-3: linear-gradient(135deg, #c0563c, #9c4a34);
+  --carousel-3-text: #ffffff;
+  --carousel-4: linear-gradient(135deg, #ab5c76, #a05070);
+  --carousel-4-text: #ffffff;
+  --carousel-5: linear-gradient(135deg, #e0b0c0, #bd9aa8);
+  --carousel-5-text: #3a1a28;
+  --carousel-6: linear-gradient(135deg, #f0b0c0, #d090a0);
+  --carousel-6-text: #4a2030;
+  --carousel-7: linear-gradient(135deg, #b5516a, #9e4a62);
+  --carousel-7-text: #ffffff;
+  --carousel-8: linear-gradient(135deg, #644b53, #624c4c);
+  --carousel-8-text: #e0c0d0;
+
+  /* Legacy `--c-*` bridge */
+  --c-primary-pink: var(--text-primary);
+  --c-white: #ffffff;
+  --c-accent-pink: var(--brand-pink);
+  --c-warm-accent: var(--accent-warm);
+  --c-alert-red: var(--status-danger);
+  --c-green: var(--status-success);
+  --c-black: #000000;
+  --c-bg-dark: var(--page-bg);
+  --c-bg-card: var(--card-bg-start);
+  --c-bg-input: var(--card-bg-end);
+  --c-bg-hover: var(--border-hover);
+  --c-border: var(--border-default);
+  --c-text: var(--text-primary);
+  --c-text-secondary: var(--text-tertiary);
+  --c-text-muted: var(--text-muted);
+}
+
+/* ---------- Light Mode ---------- */
+:root[data-theme="light"] {
+  --page-bg: #fff5f7;
+  --card-bg-start: #ffffff;
+  --card-bg-end: #fdeef2;
+  --border-default: #f0d0d8;
+  --border-hover: #e8c0cc;
+  --border-focus: #c9184a;
+  --text-primary: #4a2030;
+  --text-secondary: #6a3040;
+  --text-tertiary: #8a5060;
+  --text-muted: #8b616f;
+  --text-dim: #7f5f6d;
+  --text-faint: #e0c0d0;
+  /* AA-adjusted in light mode: the spec pink fails text contrast on light
+   * surfaces, so brand/status text colors deepen (fills keep the family). */
+  --brand-pink: #c9184a;
+  --brand-pink-dark: #a4133c;
+  --brand-pink-glow: rgba(201, 24, 74, 0.2);
+  --brand-pink-tint: rgba(201, 24, 74, 0.06);
+  --cta-bg-start: #c9184a;
+  --cta-bg-end: #a4133c;
+  --accent-warm: #b85c43;
+  --accent-coral: #d06070;
+  --accent-blush: #f8cdd5;
+  --accent-rose: #c06080;
+  --accent-mauve: #b08090;
+  --accent-dusty: #d4a0b0;
+  --accent-salmon: #e08090;
+  --status-success: #147a3a;
+  --status-success-bg: rgba(21, 128, 61, 0.1);
+  --status-warning: #ad5009;
+  --status-warning-bg: rgba(180, 83, 9, 0.08);
+  --status-danger: #b91c1c;
+  --status-danger-bg: rgba(185, 28, 28, 0.08);
+  --nav-bg: rgba(255, 245, 247, 0.95);
+  --scrollbar-track: transparent;
+  --scrollbar-thumb: #d6336c;
+  --scrollbar-thumb-hover: #c9184a;
+
+  /* Carousel gradients: same as dark mode */
+  --carousel-1: linear-gradient(135deg, #d6336c, #b23a52);
+  --carousel-1-text: #ffffff;
+  --carousel-2: linear-gradient(135deg, #f8cdd5, #d4a0b0);
+  --carousel-2-text: #4a2030;
+  --carousel-3: linear-gradient(135deg, #c0563c, #9c4a34);
+  --carousel-3-text: #ffffff;
+  --carousel-4: linear-gradient(135deg, #ad5673, #904060);
+  --carousel-4-text: #ffffff;
+  --carousel-5: linear-gradient(135deg, #d4a0b0, #b48a9c);
+  --carousel-5-text: #3a1a28;
+  --carousel-6: linear-gradient(135deg, #f0a0b0, #c48897);
+  --carousel-6-text: #4a2030;
+  --carousel-7: linear-gradient(135deg, #b5516a, #9e4a62);
+  --carousel-7-text: #ffffff;
+  --carousel-8: linear-gradient(135deg, #664a54, #644b4b);
+  --carousel-8-text: #e0c0d0;
+
+  /* Legacy `--c-*` bridge */
+  --c-primary-pink: var(--text-primary);
+  --c-white: #ffffff;
+  --c-accent-pink: var(--brand-pink);
+  --c-warm-accent: var(--accent-warm);
+  --c-alert-red: var(--status-danger);
+  --c-green: var(--status-success);
+  --c-black: #000000;
+  --c-bg-dark: var(--page-bg);
+  --c-bg-card: var(--card-bg-start);
+  --c-bg-input: var(--card-bg-end);
+  --c-bg-hover: var(--border-hover);
+  --c-border: var(--border-default);
+  --c-text: var(--text-primary);
+  --c-text-secondary: var(--text-tertiary);
+  --c-text-muted: var(--text-muted);
+}
+
+/* ---------- Dark Pink Mode ---------- */
+:root[data-theme="dark-pink"] {
+  --page-bg: #73073d;
+  --card-bg-start: #8c0f4a;
+  --card-bg-end: #5e0528;
+  --border-default: #a33368;
+  --border-hover: #bf5a86;
+  --border-focus: #ffb3c2;
+  --text-primary: #fff0f5;
+  --text-secondary: #ffd9e4;
+  --text-tertiary: #f3c3d4;
+  --text-muted: #eda9c0;
+  --text-dim: #f0b4c8;
+  --text-faint: #b84a78;
+  --brand-pink: #ff8fab;
+  --brand-pink-dark: #ff7096;
+  --brand-pink-glow: rgba(255, 143, 171, 0.35);
+  --brand-pink-tint: rgba(255, 143, 171, 0.1);
+  --cta-bg-start: #d6336c;
+  --cta-bg-end: #b23a52;
+  --accent-warm: #ffa07a;
+  --accent-coral: #ff7d9c;
+  --accent-blush: #ffd9e4;
+  --accent-rose: #f27da6;
+  --accent-mauve: #d69bb4;
+  --accent-dusty: #e8a9c0;
+  --accent-salmon: #ff9db0;
+  --status-success: #86efac;
+  --status-success-bg: rgba(134, 239, 172, 0.15);
+  --status-warning: #fcd34d;
+  --status-warning-bg: rgba(252, 211, 77, 0.08);
+  --status-danger: #ffc9c9;
+  --status-danger-bg: rgba(255, 201, 201, 0.12);
+  --nav-bg: rgba(115, 7, 61, 0.95);
+  --scrollbar-track: transparent;
+  --scrollbar-thumb: #ff7d9c;
+  --scrollbar-thumb-hover: #ff8fab;
+
+  /* Carousel gradients: dark gradients shifted warmer/lighter */
+  --carousel-1: linear-gradient(135deg, #d6336c, #b23a52);
+  --carousel-1-text: #ffffff;
+  --carousel-2: linear-gradient(135deg, #fdeef2, #e0b0c0);
+  --carousel-2-text: #4a2030;
+  --carousel-3: linear-gradient(135deg, #c0563c, #9c4a34);
+  --carousel-3-text: #ffffff;
+  --carousel-4: linear-gradient(135deg, #ab5c76, #a05070);
+  --carousel-4-text: #ffffff;
+  --carousel-5: linear-gradient(135deg, #e0b0c0, #bd9aa8);
+  --carousel-5-text: #3a1a28;
+  --carousel-6: linear-gradient(135deg, #f0b0c0, #d090a0);
+  --carousel-6-text: #4a2030;
+  --carousel-7: linear-gradient(135deg, #b5516a, #9e4a62);
+  --carousel-7-text: #ffffff;
+  --carousel-8: linear-gradient(135deg, #644b53, #624c4c);
+  --carousel-8-text: #e0c0d0;
+
+  /* Legacy `--c-*` bridge */
+  --c-primary-pink: var(--text-primary);
+  --c-white: #ffffff;
+  --c-accent-pink: var(--brand-pink);
+  --c-warm-accent: var(--accent-warm);
+  --c-alert-red: var(--status-danger);
+  --c-green: var(--status-success);
+  --c-black: #000000;
+  --c-bg-dark: var(--page-bg);
+  --c-bg-card: var(--card-bg-start);
+  --c-bg-input: var(--card-bg-end);
+  --c-bg-hover: var(--border-hover);
+  --c-border: var(--border-default);
+  --c-text: var(--text-primary);
+  --c-text-secondary: var(--text-tertiary);
+  --c-text-muted: var(--text-muted);
+}
+
+/* ---------- Shared structural tokens (all modes) ---------- */
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 10px;
+  --space-4: 12px;
+  --space-5: 14px;
+  --space-6: 16px;
+  --space-7: 20px;
+  --space-8: 24px;
+
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-xl: 14px;
+  --radius-2xl: 16px;
+  --radius-full: 9999px;
+
+  /* Legacy radius names used by older inline styles (10px minimum). */
+  --radius: 10px;
+
+  --font-stack: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  --duration-fast: 0.15s;
+  --duration-normal: 0.2s;
+  --duration-slow: 0.3s;
+  --ease-default: ease;
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  --card-padding: 16px;
+  --content-max-width: 480px;
+}
+
+/* Tablet: wider content, bottom nav retained (configurable per spec 8.2) */
+@media (min-width: 768px) {
+  :root {
+    --content-max-width: 640px;
+  }
+}
+
+/* Desktop-first: sidebar layout, wider content, roomier cards (spec 8.3) */
+@media (min-width: 1024px) {
+  :root {
+    --content-max-width: 800px;
+    --card-padding: 20px;
+  }
+}
+
+/* High contrast (accessibility setting) overrides the design tokens and
+   the legacy bridge for every color mode. Scoped to :root.high-contrast
+   so it outranks the :root[data-theme="..."] blocks above (equal
+   specificity, later in file). Every text token reaches >= 7:1 here. */
+:root.high-contrast {
+  --page-bg: #000000;
+  --card-bg-start: #000000;
+  --card-bg-end: #111111;
+  --border-default: #8a8a8a;
+  --border-hover: #b0b0b0;
+  --border-focus: #ff9db0;
+  --text-primary: #ffffff;
+  --text-secondary: #ffffff;
+  --text-tertiary: #f2f2f2;
+  --text-muted: #dcdcdc;
+  --text-dim: #d0d0d0;
+  --brand-pink: #ff9db0;
+  --brand-pink-dark: #ff7d94;
+  --cta-bg-start: #c9184a;
+  --cta-bg-end: #a4133c;
+  --status-success: #4ade80;
+  --status-warning: #fbbf24;
+  --status-danger: #f87171;
+  --nav-bg: rgba(0, 0, 0, 0.98);
+
+  --c-bg-dark: #000000;
+  --c-bg-card: #111111;
+  --c-bg-input: #1a1a1a;
+  --c-bg-hover: #222222;
+  --c-border: #8a8a8a;
+  --c-text: #ffffff;
+  --c-text-secondary: #dcdcdc;
+  --c-text-muted: #dcdcdc;
+}
